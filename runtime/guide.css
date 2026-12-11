@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+:root { --ink: #101831; --aqua: #18bbc9; --cream: #fff8e8; color-scheme: light; }
+html { background: white; }
+body { max-width: 860px; margin: 30px auto; padding: 0 clamp(15px, 4vw, 36px); color: var(--ink); font: 17px/1.46 "Trebuchet MS", Arial, sans-serif; }
+h1, h2, p, figure { margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; border-top: 5px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; }
+.mast strong, h1 { font-family: "Trebuchet MS", Arial, sans-serif; font-style: italic; font-weight: 900; }
+.mast strong { text-transform: uppercase; line-height: 1; letter-spacing: -.05em; font-size: 1.25rem; }
+.mast span { font-size: .85rem; font-weight: bold; }
+.category { margin: 19px 0 7px; border-left: 7px solid var(--aqua); padding-left: 9px; font-size: .8rem; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+h1 { max-width: 23ch; font-size: clamp(2rem, 5.4vw, 3.6rem); letter-spacing: -.05em; line-height: 1.04; }
+.deck { font-size: 1.1em; margin-top: 9px; max-width: 62ch; }
+main { margin-top: 17px; }
+figure { break-inside: avoid; margin: 15px 0 19px; }
+figure a { display: block; border: 1.5px solid var(--ink); background: #fff; }
+.diagram { display: block; width: 100%; height: auto; }
+figcaption { border-left: 3px solid var(--aqua); margin-top: 6px; padding-left: 9px; font-size: .88em; color: #294153; }
+section { break-inside: avoid; padding-block: 9px; }
+h2 { margin-bottom: 4px; font-weight: 800; font-size: 1.12em; line-height: 1.2; }
+.pair, .strip-notes { display: grid; gap: 17px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pair section { border-top: 3px solid var(--ink); }
+.strip-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.strip-notes section { border-top: 4px solid var(--aqua); }
+.layout-conversation main > section:first-child, .layout-folio main > section:first-child { padding: .65em .9em; border-left: 5px solid var(--ink); background: var(--cream); }
+.layout-field main > section:last-child, .layout-compare main > section:last-child, .layout-folio main > section:last-child { margin-top: 7px; padding: .7em .9em; background: var(--cream); border-left: 5px solid var(--aqua); }
+.layout-edit .pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.layout-edit .pair section:first-child { padding: .65em .9em; border: 1.5px solid var(--ink); }
+footer { margin-top: 22px; padding-top: 10px; border-top: 1px solid #798395; font-size: .83em; color: #3c495b; }
+button { min-height: 44px; margin-top: 12px; padding: 7px 14px; font-family: inherit; font-size: 1em; font-weight: 700; color: #fff; background: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+:is(button,a):focus-visible { outline: 3px solid #007883; outline-offset: 3px; }
+@media screen and (max-width: 580px) {
+  body { margin: 15px auto; }
+  .pair, .strip-notes, .layout-edit .pair { display: block; }
+  .strip-notes section, .pair section { margin-top: .3em; }
+}
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  body { max-width: none; margin: 0; padding: 0; font: 12pt/1.38 "Trebuchet MS", Arial, sans-serif; color: #101831; }
+  .mast { padding: 2mm 0; }
+  .mast span, .category, footer { font-size: 9pt; }
+  .category { margin: 5mm 0 2mm; }
+  h1 { font-size: 29pt; }
+  .deck { margin-top: 2mm; font-size: 13pt; }
+  main { margin-top: 4mm; }
+  figure { margin: 4mm 0; }
+  figcaption { font-size: 10pt; }
+  section { padding-block: 2.8mm; }
+  h2 { font-size: 13pt; }
+  .pair, .strip-notes { gap: 5mm; }
+  footer { margin-top: 5mm; padding-top: 2mm; }
+  button { display: none; }
+}
